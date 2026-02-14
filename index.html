@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heartventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
+<audio id="confession-music" src="assets/confession.mp3" preload="auto"></audio>
+
+
+<div id="game">
+  <div id="background"></div>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen active">
+<div id="start-content">
+  <h1 id="game-title">Heartventure</h1>
+
+  <input
+    id="name-input"
+    type="text"
+    placeholder="Nhập tên người bạn thương…"
+    maxlength="20"
+  />
+
+  <button id="start-button" class="start-btn" disabled>
+    Bắt đầu chơi ❤️
+  </button>
+</div>
+
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <div id="characters">
+      <img id="char-left" class="character fade-in" />
+      <img id="char-right" class="character fade-in" />
+    </div>
+    <div id="confession-area" class="confession-area"></div>
+
+
+    <div id="question-area" class="question-area" aria-live="polite"></div>
+    <div id="choice-buttons" class="choice-buttons"></div>
+    <div id="input-area" class="input-area"></div>
+
+    <div id="dialogue-box" class="dialogue-box">
+      <p id="dialogue-text"></p>
+    </div>
+  </div>
+
+  <!-- Thank You Screen -->
+  <div id="thank-you-screen" class="screen">
+    <div id="thank-you-content" class="thank-you-content">
+      <p>Cảm ơn bạn đã là một phần của chuyến phiêu lưu nhỏ này 💖</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+  background: #1a1a2e;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ============================================
+   GAME CONTAINER
+   ============================================ */
+#game {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   SCREEN MANAGEMENT
+   ============================================ */
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s;
+  z-index: 1;
+  background: transparent;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================
+   BACKGROUND
+   ============================================ */
+#background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none; /* QUAN TRỌNG */
+}
+
+
+/* ============================================
+   START SCREEN
+   ============================================ */
+   #name-input {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.4rem;
+  font-size: 1.2rem;
+  border-radius: 25px;
+  border: 2px solid rgba(255, 105, 180, 0.4);
+  outline: none;
+  width: 280px;
+  text-align: center;
+  font-family: "Quicksand", sans-serif;
+}
+
+#name-input::placeholder {
+  color: rgba(255, 105, 180, 0.6);
+  font-style: italic;
+}
+
+#name-input:focus {
+  border-color: rgba(255, 105, 180, 0.8);
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+}
+
+#start-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5; /* cao hơn background */
+  pointer-events: auto;
+}
+
+
+#start-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  animation: fadeInUp 1s ease-out;
+}
+
+#game-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+color: #f5d77a;
+text-shadow:
+  0 0 6px rgba(245, 215, 122, 0.35),
+  0 0 14px rgba(245, 215, 122, 0.2);
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.start-btn {
+  padding: 1rem 2.5rem;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+  color: rgb(230, 103, 219);
+  cursor: pointer;
+  box-shadow: 
+    0 4px 15px rgba(255, 105, 180, 0.4),
+    0 0 20px rgba(255, 182, 193, 0.3);
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.start-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 6px 20px rgba(255, 105, 180, 0.6),
+    0 0 30px rgba(255, 182, 193, 0.5);
+  background: linear-gradient(135deg, #ff8fab 0%, #ff6b9d 100%);
+}
+
+.start-btn:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.start-btn:disabled:hover {
+  transform: none;
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+}
+
+/* ============================================
+   CHARACTERS
+   ============================================ */
+#characters {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.character {
+  position: absolute;
+  bottom: 0;
+  height: 70%;
+  max-height: 600px;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.character.fade-in {
+  opacity: 1;
+}
+
+#char-left {
+  left: 5%;
+  transform: translateX(-20px);
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+#char-right {
+  right: 5%;
+  transform: translateX(20px);
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+/* ============================================
+   QUESTION AREA (center screen)
+   ============================================ */
+.question-area {
+  font-family: "Playfair Display", serif;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 15;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 600;
+  color: #f5d77a;
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.3);
+  padding: 1.5rem 2rem;
+  max-width: 90%;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.question-area.visible {
+  animation: questionFadeIn 0.6s ease-out forwards;
+}
+
+/* ============================================
+   CHOICE BUTTONS (left / right)
+   ============================================ */
+.choice-buttons {
+  position: absolute;
+  top: 55%;
+  left: 0;
+  width: 100%;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.choice-buttons.has-buttons {
+  pointer-events: auto;
+}
+
+.choice-buttons button {
+  font-family: "Quicksand", sans-serif;
+  padding: clamp(0.8rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2rem);
+  border: 2px solid rgba(255, 105, 180, 0.3);
+  border-radius: 25px;
+  background: linear-gradient(135deg, #f7ff17 0%, #f7ff17 100%);
+  color: #4a4a4a;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.2);
+  animation: choiceFadeIn 0.5s ease-out forwards;
+}
+
+.choice-buttons button:hover:not(.running-no) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #f7ff17 0%, #f7ff17 100%);
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.4);
+  border-color: rgba(255, 105, 180, 0.5);
+}
+
+.choice-buttons button:active:not(.running-no) {
+  transform: translateY(0);
+}
+
+.choice-buttons button.running-no {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #f7ff17 0%, #f7ff17 100%);
+  color: white;
+  border-color: rgba(255, 107, 107, 0.5);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* ============================================
+   INPUT AREA (Part 6)
+   ============================================ */
+.input-area {
+   position: fixed;
+  bottom: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  z-index: 5;
+}
+
+.input-area.visible {
+  opacity: 1;
+}
+
+.input-area.fade-out {
+  opacity: 0;
+}
+
+.input-area input {
+  width: min(420px, 80vw);
+  padding: 0.9rem 1.4rem;
+  border-radius: 30px;
+  border: 2px solid #ffb6c1;
+  font-size: 1.1rem;
+  font-family: "Quicksand", sans-serif;
+  background: rgba(255, 255, 255, 0.95);
+  color: #4a4a4a;
+  outline: none;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.input-area input:focus {
+  border-color: rgba(255, 105, 180, 0.6);
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+.input-area input::placeholder {
+  color: rgba(74, 74, 74, 0.5);
+  font-style: italic;
+}
+
+/* ============================================
+   DIALOGUE BOX (narration only)
+   ============================================ */
+.dialogue-box {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: 100%;
+  background: linear-gradient(to top, rgba(255, 240, 245, 0.98) 0%, rgba(255, 245, 250, 0.95) 100%);
+  padding: clamp(2rem, 5vw, 2.5rem);
+  box-sizing: border-box;
+  border-top: 4px solid rgba(255, 105, 180, 0.3);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+}
+
+#dialogue-text {
+  font-family: "Quicksand", sans-serif;
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+  color: #4a4a4a;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+#dialogue-text.typing {
+  border-right: 2px solid rgba(255, 105, 180, 0.5);
+  animation: blink 0.8s infinite;
+}
+
+/* ============================================
+   THANK YOU SCREEN
+   ============================================ */
+.thank-you-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  padding: 2rem;
+}
+
+.thank-you-content p {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 600;
+  color: #c568f4;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  line-height: 1.6;
+  opacity: 0;
+  animation: thankYouFadeIn 1s ease-out 0.3s forwards;
+}
+.confession-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: min(900px, 85vw);
+  max-height: 65vh;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  line-height: 1.9;
+
+  color: #f5d77a;
+  text-shadow:
+    0 0 6px rgba(245, 215, 122, 0.35),
+    0 0 14px rgba(245, 215, 122, 0.2);
+
+  background: rgba(10, 12, 30, 0.65); /* nền xanh đêm */
+  padding: 2.5rem 3rem;
+  border-radius: 18px;
+
+  white-space: pre-wrap;
+  overflow-y: auto;
+
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: 3;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    border-color: rgba(255, 105, 180, 0.5);
+  }
+  51%, 100% {
+    border-color: transparent;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes questionFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes choiceFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thankYouFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+   ============================================ */
+@media (max-width: 768px) {
+  .character {
+    height: 50%;
+    max-height: 400px;
+  }
+
+  #char-left {
+    left: 0;
+  }
+
+  #char-right {
+    right: 0;
+  }
+
+  .dialogue-box {
+    padding: 1.5rem;
+    min-height: 150px;
+  }
+
+  .choice-buttons {
+    flex-direction: column;
+    top: 60%;
+    padding: 0 1rem;
+  }
+
+  .choice-buttons button:not(.running-no) {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .choice-buttons button.running-no {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .character {
+    height: 40%;
+  }
+
+  #dialogue-text {
+    font-size: 1.1rem;
+  }
+
+  .question-area {
+    font-size: 1.5rem;
+  }
+}
+
+.hide-dialogue #dialogue-box {
+  display: none !important;
+}
